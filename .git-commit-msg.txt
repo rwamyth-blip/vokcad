@@ -1,0 +1,36 @@
+# vokcad
+
+**vokcad** is a CAD (Computer-Aided Design) application that leverages the power of **Rust** for high-performance computing and **Python** for flexible scripting and extensibility.
+
+## 🛠 Tech Stack
+*   **Core Engine:** Rust (for fast geometry processing and safety)
+*   **API & Scripting:** Python (for user scripts, automation, and plugins)
+
+## 🚀 Getting Started
+
+### Prerequisites
+*   [Rust & Cargo](https://rustup.rs/)
+*   [Python 3.9+](https://python.org/)
+
+### Installation
+1. Clone the repository:
+   `git clone https://github.com/rwamyth-blip/vokcad.git`
+2. Build the Rust core:
+   `cargo build --release`
+3. Install Python dependencies:
+   `pip install -r requirements.txt`
+
+## 📖 Usage
+(ใส่ตัวอย่างการใช้งาน เช่น)
+```python
+import vokcad
+# สร้างโมเดล 3D
+model = vokcad.create_box(10, 10, 10)
+```
+
+This commit adds:
+- Root README and `.gitignore` for Rust + Python vokcad.
+- CADCraft AI Copilot V1.1 (natural-language copilot, mock planner, approval workflow).
+- CADCraft AI Platform Starter V1 (`ai-platform` FastAPI adapter + tools, Codex agent start task).
+- `cadcraft` Git submodule (https://github.com/storytold/cadcraft).
+- Distributable ZIP exports for both AI packages.

@@ -1,0 +1,23 @@
+CADCraft AI Platform Starter V1
+├── README_TH.md
+├── ai-platform/
+│   ├── .env.example
+│   ├── requirements.txt
+│   ├── app/
+│   │   ├── main.py
+│   │   ├── models.py
+│   │   ├── api/routes.py
+│   │   ├── agents/router.py
+│   │   └── cad/adapter.py
+│   └── tests/test_api.py
+├── tools/
+│   ├── inspect-repository.ps1
+│   └── start-ai-platform.ps1
+├── .vscode/
+│   ├── extensions.json
+│   └── tasks.json
+├── .gitignore.additions
+└── docs/
+    ├── ARCHITECTURE_TH.md
+    ├── CODEX_PROMPT_TH.md
+    └── FILE_TREE.txt

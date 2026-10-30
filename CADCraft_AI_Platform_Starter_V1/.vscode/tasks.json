@@ -1,0 +1,25 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "CADCraft: Cargo check",
+      "type": "shell",
+      "command": "cargo check --workspace",
+      "problemMatcher": ["$rustc"],
+      "group": "build"
+    },
+    {
+      "label": "CADCraft AI: pytest",
+      "type": "shell",
+      "command": ".\\.venv-ai\\Scripts\\python.exe -m pytest ai-platform\\tests -q",
+      "problemMatcher": []
+    },
+    {
+      "label": "CADCraft AI: start API",
+      "type": "shell",
+      "command": ".\\tools\\start-ai-platform.ps1",
+      "problemMatcher": [],
+      "isBackground": true
+    }
+  ]
+}
