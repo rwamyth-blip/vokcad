@@ -1,0 +1,8 @@
+Add cadcraft-bindings Rust+Python extension (Maturin/PyO3)
+
+- New PyO3/Maturin crate at crates/cadcraft-bindings
+- exposes cadraft_note() and cadraft_write_sample_block() for Python callers
+- pyproject.toml for Maturin builds; python/cadcraft_bindings helpers
+- pyo3 bumped to 0.30 to support the local Python 3.14 runtime
+
+Co-Authored-By: Solar Mini <noreply@upstage.ai>

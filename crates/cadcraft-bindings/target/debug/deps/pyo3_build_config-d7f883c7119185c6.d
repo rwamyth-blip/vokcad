@@ -1,0 +1,14 @@
+D:\Sourgeforge\vokcad\crates\cadcraft-bindings\target\debug\deps\pyo3_build_config-d7f883c7119185c6.d: C:\Users\Admin\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\pyo3-build-config-0.24.2\src\lib.rs C:\Users\Admin\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\pyo3-build-config-0.24.2\src\errors.rs C:\Users\Admin\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\pyo3-build-config-0.24.2\src\impl_.rs D:\Sourgeforge\vokcad\crates\cadcraft-bindings\target\debug\build\pyo3-build-config-450c82e55eb03844\out/pyo3-build-config-file.txt D:\Sourgeforge\vokcad\crates\cadcraft-bindings\target\debug\build\pyo3-build-config-450c82e55eb03844\out/pyo3-build-config.txt
+
+D:\Sourgeforge\vokcad\crates\cadcraft-bindings\target\debug\deps\libpyo3_build_config-d7f883c7119185c6.rlib: C:\Users\Admin\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\pyo3-build-config-0.24.2\src\lib.rs C:\Users\Admin\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\pyo3-build-config-0.24.2\src\errors.rs C:\Users\Admin\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\pyo3-build-config-0.24.2\src\impl_.rs D:\Sourgeforge\vokcad\crates\cadcraft-bindings\target\debug\build\pyo3-build-config-450c82e55eb03844\out/pyo3-build-config-file.txt D:\Sourgeforge\vokcad\crates\cadcraft-bindings\target\debug\build\pyo3-build-config-450c82e55eb03844\out/pyo3-build-config.txt
+
+D:\Sourgeforge\vokcad\crates\cadcraft-bindings\target\debug\deps\libpyo3_build_config-d7f883c7119185c6.rmeta: C:\Users\Admin\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\pyo3-build-config-0.24.2\src\lib.rs C:\Users\Admin\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\pyo3-build-config-0.24.2\src\errors.rs C:\Users\Admin\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\pyo3-build-config-0.24.2\src\impl_.rs D:\Sourgeforge\vokcad\crates\cadcraft-bindings\target\debug\build\pyo3-build-config-450c82e55eb03844\out/pyo3-build-config-file.txt D:\Sourgeforge\vokcad\crates\cadcraft-bindings\target\debug\build\pyo3-build-config-450c82e55eb03844\out/pyo3-build-config.txt
+
+C:\Users\Admin\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\pyo3-build-config-0.24.2\src\lib.rs:
+C:\Users\Admin\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\pyo3-build-config-0.24.2\src\errors.rs:
+C:\Users\Admin\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\pyo3-build-config-0.24.2\src\impl_.rs:
+D:\Sourgeforge\vokcad\crates\cadcraft-bindings\target\debug\build\pyo3-build-config-450c82e55eb03844\out/pyo3-build-config-file.txt:
+D:\Sourgeforge\vokcad\crates\cadcraft-bindings\target\debug\build\pyo3-build-config-450c82e55eb03844\out/pyo3-build-config.txt:
+
+# env-dep:CARGO_PKG_VERSION=0.24.2
+# env-dep:OUT_DIR=D:\\Sourgeforge\\vokcad\\crates\\cadcraft-bindings\\target\\debug\\build\\pyo3-build-config-450c82e55eb03844\\out
