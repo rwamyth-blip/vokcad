@@ -32,3 +32,6 @@ wheels/
 .env
 .venv/
 venv/
+# CAD output files
+*.dxf
+test_*.dxf
