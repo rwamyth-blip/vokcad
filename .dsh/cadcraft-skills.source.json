@@ -1,0 +1,35 @@
+{
+  "source": {
+    "repository": "https://github.com/full-aigc-skills/cadcraft-skills",
+    "commit": "42ec4b9ca5b0beab54c038dc284160ff17c8775b",
+    "branch": "main",
+    "packageVersion": "0.1.0-dev.20261018.2",
+    "localCheckout": "cadcraft/cadcraft-skills"
+  },
+  "installed": {
+    "date": "2026-12-09",
+    "scope": "project",
+    "root": ".dsh/skills",
+    "provider": "@deepseek-ai/dsh-skill-filesystem (rank 100, project-dsh)",
+    "skills": [
+      "cadcraft-bolt-circle",
+      "cadcraft-cli",
+      "cadcraft-compare-revisions",
+      "cadcraft-dimension-part",
+      "cadcraft-editor",
+      "cadcraft-floor-plan",
+      "cadcraft-layer-cleanup",
+      "cadcraft-mcp",
+      "cadcraft-scenario-playbooks",
+      "cadcraft-sheet-export",
+      "cadcraft-trace-reference",
+      "cadcraft-use"
+    ]
+  },
+  "runtimeDependency": {
+    "name": "cadcraft-cli",
+    "present": false,
+    "note": "The skills drive an external CADCraft CLI/MCP; it is not bundled and is not this repository's Python cadcraft package."
+  },
+  "refresh": "Copy cadcraft/cadcraft-skills/skills/<name>/ over .dsh/skills/<name>/ after updating the source checkout."
+}

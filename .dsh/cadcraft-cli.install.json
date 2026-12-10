@@ -1,0 +1,39 @@
+{
+  "binary": {
+    "name": "cadcraft-cli",
+    "installedPath": "C:\\Users\\Admin\\.cargo\\bin\\cadcraft-cli.exe",
+    "reportedVersion": "0.14.0 (dev)",
+    "sizeBytes": 33458176,
+    "sha256": "E4D2D2E8B837A62064BDF3393DC711190EFE8F36C27C404FC77D3463E1A2F159",
+    "onPath": true,
+    "commandCount": 444
+  },
+  "provenance": {
+    "kind": "prebuilt binary found in this workspace, not downloaded",
+    "builtFrom": "D:\\Sourgeforge\\vokcad\\cadcraft\\target\\release\\cadcraft-cli.exe",
+    "builtAt": "2026-10-30T01:56:58"
+  },
+  "sourceCheckout": {
+    "path": "D:\\Sourgeforge\\vokcad\\cadcraft\\cadcraft",
+    "repository": "https://github.com/storytold/cadcraft",
+    "commit": "0b6038459a7fa79de5ce661bf2a6ca02dd21beb3",
+    "branch": "main",
+    "version": "0.21.0",
+    "clean": true
+  },
+  "versionSkew": {
+    "installed": "0.14.0",
+    "source": "0.21.0",
+    "impact": "The installed CLI is older than the checkout it sits beside. Skills tolerate this because they instruct reading `cadcraft-cli commands` from the installed build before use; command ids and params may differ from the 0.21.0 source.",
+    "rebuildBlocked": {
+      "reason": "cargo could not fetch git dependencies craft-libs@8678a11 and winit@3fd7ae6; HTTPS to github.com stalled with no data written for >5 minutes while cargo stayed connected.",
+      "verified": "git ls-remote to github.com did not return within 120s; static.crates.io reachable at ~53 KB/s; egui@399fc6e already cached with a checkout.",
+      "retry": "Run `cargo build --release -p cadcraft-cli` in the source checkout once GitHub is reachable, then re-copy the exe over the installed path."
+    }
+  },
+  "smokeTest": {
+    "command": "cadcraft-cli run --sample --script 'CIRCLE 22,3 1\\n' --save out.dxf --export out.png",
+    "result": "exit 0, wrote out.dxf (42871 bytes) and out.png (2400x1600)",
+    "info": "entityCount 47 over 7 entity types, currentLayer Outline"
+  }
+}

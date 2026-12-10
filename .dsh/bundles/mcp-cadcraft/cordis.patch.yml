@@ -1,0 +1,29 @@
+# CADCraft drawing tools over MCP — bridged to the running desktop app.
+#
+# `cadcraft-cli mcp --connect 127.0.0.1:7979` drives the live CADCraft window through
+# its JSON-lines control channel instead of a headless session, so every command is
+# visible in the app and the drawing you see is the one the agent edits.
+#
+# Requirements: the desktop app must be running with a control port:
+#   cadcraft.exe --sample --control 7979        (or: cadcraft.exe <file> --control 7979)
+# `--lazy` defers reaching the app to the first tool call, so the server (and the
+# harness) starts even when the app is closed; calls then fail with a clear error.
+#
+# Bridged servers expose 15 tools instead of the headless 12: the extra ones are
+# screenshot, ui_inspect and ui_click.
+#
+# The installed pair is CADCraft 0.14.0, which predates --automation-read-root /
+# --automation-write-root (source checkout 0.21.0: apps/cadcraft-cli/src/args.rs:294),
+# so this server cannot be confined to workspace roots yet. Revisit when the 0.21.0
+# build succeeds.
+- insert:
+    - id: mcp-cadcraft
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: cadcraft
+        transport: stdio
+        command: cadcraft-cli
+        args: ['mcp', '--connect', '127.0.0.1:7979', '--lazy']
+        cwd: 'D:\Sourgeforge\vokcad'
+        toolCallTimeoutMs: 120000
+        failOnStartupError: true

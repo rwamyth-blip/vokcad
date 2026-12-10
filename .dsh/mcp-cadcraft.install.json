@@ -1,0 +1,44 @@
+{
+  "mcpServer": {
+    "serverName": "cadcraft",
+    "mode": "bridged",
+    "backend": "CADCraft desktop app control channel (127.0.0.1:7979)",
+    "transport": "stdio",
+    "command": ["cadcraft-cli", "mcp", "--connect", "127.0.0.1:7979", "--lazy"],
+    "cwd": "D:\\Sourgeforge\\vokcad",
+    "toolPrefix": "mcp__cadcraft__",
+    "tools": [
+      "cancel", "command_line", "execute", "find_text", "inspect_drawing",
+      "list_commands", "new_drawing", "open", "query_entities", "render",
+      "save", "screenshot", "script", "ui_click", "ui_inspect"
+    ],
+    "toolCount": 15,
+    "installedVia": "plugin_manager install_bundle",
+    "bundle": {
+      "path": ".dsh/bundles/mcp-cadcraft",
+      "package": "@local/dsh-mcp-cadcraft",
+      "version": "1.1.0",
+      "patch": ".dsh/bundles/mcp-cadcraft/cordis.patch.yml",
+      "entryId": "mcp-cadcraft"
+    }
+  },
+  "prerequisite": {
+    "app": "D:\\Sourgeforge\\vokcad\\cadcraft\\target\\release\\cadcraft.exe",
+    "version": "0.14.0 (dev)",
+    "launch": "cadcraft.exe --sample --control 7979   (or: cadcraft.exe <file> --control 7979)",
+    "tokenFile": "%LOCALAPPDATA%\\cadcraft\\... (the CLI reads it; no manual step)",
+    "whenClosed": "With --lazy the harness still starts; tool calls then fail with a clear connection error. Start the app and retry."
+  },
+  "verification": {
+    "catalog": "server instructions changed from 'headless CADCraft session' to 'connected to CADCraft at 127.0.0.1:7979'; 15 tools registered",
+    "inspect_drawing": "reported the document open in the window: cadcraft/cli-smoke/plate_desktop.dxf, 8 entities, view centre 0,0",
+    "screenshot": "1280x1000 PNG of the live window written to cadcraft/cli-smoke/dsh_bridge_shot.png",
+    "liveEdit": "dimlinear on (-60,-40)->(60,-40) at (0,-58) returned 'Dimension text = 120'; the dimension appeared in the window and in the render"
+  },
+  "limitations": {
+    "versionSkew": "App and CLI are 0.14.0; the 0.21.0 source adds mandatory --automation-read-root/--automation-write-root, so file access is still unconfined.",
+    "modalDialogs": "ui_click targets the drawing canvas (world or screen coordinates) and cannot press dialog buttons; the in-app update dialog must be dismissed by the user.",
+    "selfUpdate": "CADCraft refuses to self-update an unsigned build (log: 'this copy of CADCraft isn't signed'), so 0.21.0 cannot arrive through the updater."
+  },
+  "switchBackToHeadless": "Replace args with ['mcp'], set version 1.2.0 in package.json, plugin_manager remove_bundle @local/dsh-mcp-cadcraft, then install_bundle on .dsh/bundles/mcp-cadcraft."
+}
