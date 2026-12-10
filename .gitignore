@@ -35,3 +35,9 @@ venv/
 # CAD output files
 *.dxf
 test_*.dxf
+
+# Test render artifacts
+tests/out/
+
+# CADCraft per-file lock markers
+*.cadcraft-lock
