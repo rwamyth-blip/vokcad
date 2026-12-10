@@ -5,9 +5,29 @@ build-backend = "maturin"
 [project]
 name = "cadcraft"
 version = "0.1.0"
-description = "cadcraft - CAD automation with Rust and Python"
-requires-python = ">=3.8"
+description = "CAD automation with a Rust core and a Python API: floor plans, golden-ratio plans and perspective views as DXF"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "rwamyth-blip" }]
+keywords = ["cad", "dxf", "architecture", "drafting", "rust", "ezdxf"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Rust",
+    "Topic :: Multimedia :: Graphics :: Editors :: Vector-Based",
+    "Topic :: Scientific/Engineering",
+]
 dependencies = ["ezdxf>=1.0"]
+
+[project.optional-dependencies]
+render = ["matplotlib>=3.7", "pillow>=10"]
+
+[project.urls]
+Homepage = "https://github.com/rwamyth-blip/vokcad"
+Issues = "https://github.com/rwamyth-blip/vokcad/issues"
 
 [tool.maturin]
 manifest-path = "crates/cadcraft/Cargo.toml"
