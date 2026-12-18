@@ -47,13 +47,23 @@ Flags: `-Render` also writes PNG previews, `-SkipBuild` and `-SkipTests` skip th
 steps. The batch file is only a wrapper; the work is in
 `scripts\install-vokcad.ps1`.
 
-**`Install DeepSeek Harness.bat`** is a separate downloader for the DeepSeek
-Harness desktop app (Windows x64). It reads the official update feed at
-`https://download.deepseek.com/dsh-desk/feeds/win-x64/stable.yml`, downloads the
-installer it names, checks its size and SHA-512, and stops if either differs.
-`-DryRun` shows version/URL/size only, `-Install` runs the verified installer, and
-`-Channel` selects the feed file. It works without cloning this repository for any
-other purpose.
+**`Install DeepSeek Harness.bat`** (Windows) and **`Install DeepSeek Harness.command`**
+(macOS, Apple Silicon) are a separate downloader for the DeepSeek Harness desktop
+app. They read the official update feed the app itself uses, download the package
+it names, check size and SHA-512, and stop if either differs.
+
+| Platform | Feed | Package |
+|---|---|---|
+| Windows 10/11 x64 | `.../feeds/win-x64/stable.yml` | `deepseek-harness-<v>-win-x64.exe` |
+| macOS Apple Silicon (arm64) | `.../feeds/mac-arm64/stable-mac.yml` | `deepseek-harness-<v>-mac-arm64.zip` |
+
+Checked 2026-12-18 (version 0.3.0-rc.4): no official desktop feed exists for
+Windows arm64, macOS Intel (x64), Linux or iOS at these paths — `-List` shows what
+the feeds currently offer. The PowerShell script takes `-Platform win-x64|mac-arm64`
+with `-List`, `-DryRun`, `-Install`, `-Silent`, `-Channel NAME`, `-OutDir DIR`; the
+macOS shell script (`scripts/install-deepseek-harness.sh`) takes `--install`,
+`--dry-run`, `--channel`, `--out`. On Windows the batch file is the wrapper. Neither
+downloads anything until the feed has been read and its hash is known.
 
 ## Use
 

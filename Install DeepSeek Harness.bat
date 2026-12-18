@@ -10,9 +10,11 @@ echo   Official feed: download.deepseek.com/dsh-desk
 echo ==================================================
 echo.
 echo   Usage:
-echo     "Install DeepSeek Harness.bat"            download + verify
+echo     "Install DeepSeek Harness.bat"            download + verify (this PC's platform)
 echo     "Install DeepSeek Harness.bat" -Install   download, verify, run installer
 echo     "Install DeepSeek Harness.bat" -DryRun    show version/url only
+echo     "Install DeepSeek Harness.bat" -List      list the official feeds
+echo     "Install DeepSeek Harness.bat" -Platform mac-arm64 -OutDir D:\transfers
 echo     "Install DeepSeek Harness.bat" -Channel beta
 echo.
 echo   Log: deepseek-harness.log (in this folder)
