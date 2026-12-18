@@ -41,3 +41,8 @@ tests/out/
 
 # CADCraft per-file lock markers
 *.cadcraft-lock
+
+# Installer output and logs
+/out/
+install-vokcad.log
+deepseek-harness.log

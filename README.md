@@ -30,6 +30,31 @@ cargo build --release -p cadcraft
 `pip install -e .` builds the extension through the `maturin` backend, so Cargo has
 to be on `PATH`.
 
+### Windows one-click installers
+
+Double-click **`Vokcad Installation.bat`** (or run it from a terminal). It runs the
+steps in order and writes `install-vokcad.log`:
+
+1. Windows 10/11 x64 check
+2. git, Python 3.9+, Cargo required
+3. create `.venv`, upgrade pip
+4. `pip install -e .`
+5. `cargo build --release -p cadcraft`
+6. write the four example drawings to `out\`
+7. tests (`tests\test_cadcraft.py`, 18 checks)
+
+Flags: `-Render` also writes PNG previews, `-SkipBuild` and `-SkipTests` skip those
+steps. The batch file is only a wrapper; the work is in
+`scripts\install-vokcad.ps1`.
+
+**`Install DeepSeek Harness.bat`** is a separate downloader for the DeepSeek
+Harness desktop app (Windows x64). It reads the official update feed at
+`https://download.deepseek.com/dsh-desk/feeds/win-x64/stable.yml`, downloads the
+installer it names, checks its size and SHA-512, and stops if either differs.
+`-DryRun` shows version/URL/size only, `-Install` runs the verified installer, and
+`-Channel` selects the feed file. It works without cloning this repository for any
+other purpose.
+
 ## Use
 
 ```python
