@@ -128,24 +128,33 @@ try {
     if ($already) {
         Write-Log ("  already downloaded and verified: " + $file) 'Green'
     } else {
+        $part = $file + '.part'
+        if (Test-Path $part) { Remove-Item -Force $part -ErrorAction SilentlyContinue }
         Write-Log '  downloading ...'
         $curl = Get-Command curl.exe -ErrorAction SilentlyContinue
         if ($curl) {
-            & curl.exe -L --fail --retry 3 --silent --show-error -o $file $url
+            & curl.exe -L --fail --retry 3 --silent --show-error -o $part $url
             if ($LASTEXITCODE -ne 0) { throw ("curl failed with exit code {0}." -f $LASTEXITCODE) }
         } else {
             $old = $ProgressPreference
             $ProgressPreference = 'Continue'
-            Invoke-WebRequest -Uri $url -OutFile $file -UseBasicParsing -TimeoutSec 1800
+            Invoke-WebRequest -Uri $url -OutFile $part -UseBasicParsing -TimeoutSec 1800
             $ProgressPreference = $old
         }
-    }
 
-    $actualSize = (Get-Item $file).Length
-    if ($actualSize -ne $size) { throw ("Size mismatch: got {0}, feed says {1}." -f $actualSize, $size) }
-    $actualHex = (Get-FileHash -Algorithm SHA512 -Path $file).Hash
-    if ($actualHex -ine $expectedHex) { throw 'SHA-512 mismatch: the downloaded file is not the one the feed names.' }
-    Write-Log ("  verified SHA-512: " + $file) 'Green'
+        $actualSize = (Get-Item $part).Length
+        if ($actualSize -ne $size) {
+            Remove-Item -Force $part -ErrorAction SilentlyContinue
+            throw ("Size mismatch: got {0}, feed says {1}." -f $actualSize, $size)
+        }
+        $actualHex = (Get-FileHash -Algorithm SHA512 -Path $part).Hash
+        if ($actualHex -ine $expectedHex) {
+            Remove-Item -Force $part -ErrorAction SilentlyContinue
+            throw 'SHA-512 mismatch: the downloaded file is not the one the feed names.'
+        }
+        Move-Item -Path $part -Destination $file -Force
+        Write-Log ("  verified SHA-512: " + $file) 'Green'
+    }
 
     if ($Install) {
         Write-Log '  starting the installer ...'

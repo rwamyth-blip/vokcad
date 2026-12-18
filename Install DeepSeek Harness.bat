@@ -23,7 +23,7 @@ set "RC=%ERRORLEVEL%"
 
 echo.
 if "%RC%"=="0" (
-    echo [OK] DeepSeek Harness downloaded and verified.
+    echo [OK] finished - see the messages above.
 ) else (
     echo [FAILED] exit code %RC%.  See %~dp0deepseek-harness.log
 )
