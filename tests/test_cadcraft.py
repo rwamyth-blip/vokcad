@@ -93,7 +93,7 @@ def test_duplicate_drafting_module_removed():
 def test_package_exports_public_api():
     assert hasattr(cadcraft, "generate_blueprint")
     assert hasattr(cadcraft, "get_box_vertices")
-    assert cadcraft.__version__ == "0.1.0"
+    assert cadcraft.__version__ == "0.1.1"
 
 
 # --- validation -------------------------------------------------------------
